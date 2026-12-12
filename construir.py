@@ -46,7 +46,13 @@ def front_matter(txt):
 
 def md_inline(t):
     t = e(t)
-    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
+    # solo enlaces http(s), relativos o anclas: nunca javascript: ni data:
+    def enlace(m):
+        url = m.group(2).strip()
+        if not re.match(r"(https?://|/|#)", url, re.I): return m.group(1)
+        ext = ' rel="noopener noreferrer"' if url.lower().startswith("http") and "maniaco360.com" not in url else ""
+        return f'<a href="{url}"{ext}>{m.group(1)}</a>'
+    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", enlace, t)
     t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", t)
     return t
@@ -91,6 +97,8 @@ def cabeza(titulo, desc, url, imagen, tipo="website", extra=""):
     return f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101011">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="icon" type="image/svg+xml" href="{ICONO}">
@@ -270,7 +278,9 @@ def tarjeta(r):
             f'<p>{e(r.get("resumen",""))}</p><span class="text-link">Leer la review ↗</span></div></a></article>')
 
 def ld(obj):
-    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>"
+    # "<\/" impide que un texto con </script> cierre el bloque antes de tiempo
+    datos = json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
+    return '<script type="application/ld+json">' + datos + "</script>"
 
 def ld_review(r):
     return ld({"@context": "https://schema.org", "@type": "Review",
