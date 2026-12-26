@@ -6,7 +6,7 @@ contexto: "PC mediante Game Pass y Xbox · 52 horas hasta el momento · Campaña
 fecha: 2026-11-14
 imagen: gears-of-war-e-day.webp
 descripcion: "Review de Gears of War: E-Day tras 52 horas en PC mediante Game Pass y Xbox, con la campaña completada en cooperativo: el movimiento nuevo convence y Horda se queda corto. Mi nota: 91/100."
-video: ""
+video: "https://www.youtube.com/watch?v=2XEgxxQHFOg"
 notas:
   Gameplay: 85
   Diseño y progresión: 90

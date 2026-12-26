@@ -6,7 +6,7 @@ contexto: "PC (Steam) · Dificultad Pionero (la normal) · unas 50 horas en una 
 fecha: 2026-12-07
 imagen: phantom-blade-zero.webp
 descripcion: "Review de Phantom Blade Zero tras unas 50 horas en PC (Steam) y el juego completado al 100 %: el combate del año, un diseño gigantesco y unas primeras horas durísimas. Mi nota: 93/100."
-video: ""
+video: "https://www.youtube.com/watch?v=-NYFZzNLi-E"
 notas:
   Gameplay: 95
   Diseño y progresión: 100
